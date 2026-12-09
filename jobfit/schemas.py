@@ -1,5 +1,5 @@
 from enum import Enum
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
 
 class Seniority(str, Enum):
     Junior = "junior"
@@ -9,6 +9,7 @@ class Seniority(str, Enum):
     unknown = "unknown"
 
 class JobPosting(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     title: str = Field(description="Job title as written in the posting")
     company: str | None = Field(default=None, description="Company name as written in the posting")
     required_skills: list[str] = Field(default_factory=list, description="Hard skills explicitly required, as short names (1-3 words), e.g. 'Python', 'Docker', 'AWS'. No sentences.")
